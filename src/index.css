@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@keyframes tab-active-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0);
+  }
+}
+
+.tab-playing-pulse {
+  animation: tab-active-pulse 0.8s ease-in-out infinite;
+}
+
+/* Smooth custom scrollbar for the harmonica on narrow mobile screens */
+.harp-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.harp-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.harp-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+/* Clean print / Save as PDF styling for Paper Sheet View */
+@page {
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .paper-sheet-print-root {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  .paper-sheet-page {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .paper-row,
+  .paper-legend {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
